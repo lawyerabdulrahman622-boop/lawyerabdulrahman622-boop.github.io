@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الإدارة | مكتب عبدالرحمن بن صالح المشهور للمحاماة والاستشارات القانونية وأعمال التوثيق</title><meta name="description" content="استشارات قانونية، وتوكيل في القضايا، وصياغة العقود، وتأسيس الشركات، وأعمال التوثيق. أرسل طلبك من الموقع عبر الواتساب."><meta name="robots" content="noindex"><meta name="theme-color" content="#0a3d2a">
+<meta property="og:title" content="الإدارة | مكتب عبدالرحمن بن صالح المشهور للمحاماة والاستشارات القانونية وأعمال التوثيق"><meta property="og:description" content="استشارات قانونية، وتوكيل في القضايا، وصياغة العقود، وتأسيس الشركات، وأعمال التوثيق. أرسل طلبك من الموقع عبر الواتساب.">
+<link rel="icon" href="shield.svg">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="./" aria-label="المحامي عبدالرحمن بن صالح المشهور، الصفحة الرئيسية"><img class="mark" src="shield.svg" alt="" width="50" height="60"><span><img src="name.svg" alt="" width="1180" height="194"><small>للمحاماة والاستشارات القانونية وأعمال التوثيق</small></span></a>
+<nav aria-label="القائمة الرئيسية"><a href="./#services">الخدمات</a><a href="./#steps">طريقة الطلب</a><a href="./#contact">التواصل</a></nav>
+<a class="btn" href="request.html">اطلب استشارة</a></div></header>
+<main id="main">
+<div class="wrap text"><h1>الإدارة</h1>
+<p>هذه الصفحة لمنسوبي المكتب. اختر نوع الدخول.</p>
+<div class="two" style="margin-top:32px">
+<section class="panel"><h2>المدير</h2><p>كل الطلبات والقضايا والموظفين.</p><button class="btn" type="button" data-who="المدير">دخول المدير</button></section>
+<section class="panel"><h2>الموظفون</h2><p>القضايا والمهام المسندة إلى الموظف.</p><button class="btn" type="button" data-who="الموظفين">دخول الموظفين</button></section>
+</div>
+<p id="msg" class="note" role="status" style="margin-top:28px"></p></div></main>
+<footer><div class="wrap"><img class="light" src="name.svg" alt="المحامي عبدالرحمن بن صالح المشهور" width="295" height="49" loading="lazy">
+<p>للمحاماة والاستشارات القانونية وأعمال التوثيق<br>ترخيص رقم ٤٨٣٥٦</p>
+<nav aria-label="روابط إضافية"><a href="privacy.html">إشعار الخصوصية</a></nav>
+<p style="width:100%"><a href="admin.html">الإدارة</a></p></div></footer>
+<script>
+for (const b of document.querySelectorAll("[data-who]")) b.addEventListener("click", () => {
+  document.getElementById("msg").textContent = "دخول " + b.dataset.who + " غير مفعّل حالياً. يبدأ بعد تجهيز البوابة.";
+});
+</script></body></html>
