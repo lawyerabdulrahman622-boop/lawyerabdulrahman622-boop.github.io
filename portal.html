@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>بوابة الموظفين | مكتب عبدالرحمن بن صالح المشهور للمحاماة والاستشارات القانونية وأعمال التوثيق</title><link rel="icon" href="shield.svg"><link rel="stylesheet" href="portal.css"></head>
+<body><div id="app"><p class="load">جارٍ التحميل…</p></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div>
+<noscript>فعّل JavaScript لاستخدام البوابة.</noscript><script>
+// يعمل داخل صفحات المعاينة: يحوّل طلبات الخادم إلى بيانات تجريبية في الصفحة الأم
+{
+  const wait = new Map(); let n = 0;
+  addEventListener('message', e => { if (e.source !== parent || !e.data) return; const { id, status, body, nav } = e.data; if (nav?.service) { const r = document.querySelector(`[name=service][value="${nav.service}"]`); if (r) r.checked = true; } if (nav?.at) document.getElementById(nav.at)?.scrollIntoView(); wait.get(id)?.(new Response(JSON.stringify(body), { status })); wait.delete(id); });
+  window.fetch = (url, o = {}) => new Promise(ok => { const id = ++n; wait.set(id, ok); const f = o.body instanceof Blob; parent.postMessage({ id, url, method: o.method || 'GET', body: f ? { name: decodeURIComponent(o.headers['X-File-Name']), size: o.body.size } : o.body ? JSON.parse(o.body) : {} }, '*'); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a'); if (!a) return; const h = a.getAttribute('href');
+    if (h.startsWith('/')) { e.preventDefault(); parent.postMessage({ go: h }, '*'); }
+  });
+  parent.postMessage({ ready: 1 }, '*');
+}
+</script><script src="portal.js" type="module"></script></body></html>
