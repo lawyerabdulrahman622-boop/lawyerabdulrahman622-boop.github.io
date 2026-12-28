@@ -76,5 +76,5 @@
     e.source.postMessage({ id: d.id, status, body }, '*');
   });
   document.querySelector('header').addEventListener('click', e => { const t = e.target.dataset?.t; if (t) tab(t); });
-  tab({ '#manager': 'boss', '#staff': 'staff' }[location.hash] || 'login');
+  tab('login');
 }
