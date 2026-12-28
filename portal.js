@@ -29,11 +29,11 @@ const LTR = 'dir="ltr"';
 
 /* ---------- الدخول ---------- */
 function gate(form) { app.innerHTML = h`<div class="gate"><div class="art"><img src="shield.svg" alt=""><img class="light" src="name.svg" alt="المحامي عبدالرحمن بن صالح المشهور"><b>للمحاماة والاستشارات القانونية وأعمال التوثيق</b></div>${form}</div>`; }
-const loginView = () => gate(h`<form data-do="code"><h1>دخول الموظفين</h1><p>اكتب إيميلك المسجل عند المكتب، ويصلك عليه رمز الدخول.</p>${inp('email', 'الإيميل', data.email, 'type="email" dir="ltr" autocomplete="email" required')}<p class="err" role="alert" hidden></p><button class="btn">أرسل الرمز</button><a href="/">العودة للموقع</a></form>`);
-const codeView = () => { gate(h`<form data-do="login"><h1>أدخل رمز الدخول</h1><p>إذا كان <bdi dir="ltr">${data.email}</bdi> مسجلاً، فسيصلك رمز من 6 أرقام خلال دقيقة. الرمز صالح 10 دقائق.</p>${inp('code', 'الرمز', '', 'class="otp" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required')}<p class="err" role="alert" hidden></p><button class="btn">تسجيل الدخول</button><p>ما وصلك؟ تأكد من البريد غير المرغوب، أو <button type="button" class="link" data-act="restart">اطلب رمزاً جديداً</button></p></form>`); $('[name=code]').focus(); };
+const loginView = () => gate(h`<form data-do="code"><h1>تسجيل الدخول</h1><p>للمدير والموظفين. اكتب إيميلك المسجل عند المكتب، ويصل رمز الدخول إلى إيميل المدير.</p>${inp('email', 'الإيميل', data.email, 'type="email" dir="ltr" autocomplete="email" required')}<p class="err" role="alert" hidden></p><button class="btn">أرسل الرمز</button><a href="/">العودة للموقع</a></form>`);
+const codeView = () => { gate(h`<form data-do="login"><h1>أدخل رمز الدخول</h1><p>إذا كان <bdi dir="ltr">${data.email}</bdi> مسجلاً، فسيصل إلى إيميل المدير رمز من 6 أرقام. اطلب الرمز من المدير واكتبه هنا خلال 10 دقائق.</p>${inp('code', 'الرمز', '', 'class="otp" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required')}<p class="err" role="alert" hidden></p><button class="btn">تسجيل الدخول</button><p>ما وصل الرمز؟ يتأكد المدير من البريد غير المرغوب، أو <button type="button" class="link" data-act="restart">اطلب رمزاً جديداً</button></p></form>`); $('[name=code]').focus(); };
 
 /* ---------- الصفحات ---------- */
-const TABS = () => [['home', 'الرئيسية'], ['cases', 'القضايا'], ['calendar', 'الجلسات والمواعيد'], ['requests', 'طلبات الزوار'], ...(boss() ? [['transfer', 'نقل القضايا'], ['users', 'الموظفون'], ['settings', 'بيانات الموقع'], ['log', 'سجل النشاط']] : [])];
+const TABS = () => [['home', 'الرئيسية'], ['cases', 'القضايا'], ['calendar', 'الجلسات والمواعيد'], ['requests', 'طلبات الزوار'], ...(boss() ? [['transfer', 'نقل القضايا'], ['users', 'الموظفون'], ['log', 'سجل النشاط']] : [])];
 const head = (t, btn, sub) => h`<div class="head"><h1>${t}</h1>${btn}${sub && h`<p>${sub}</p>`}</div>`;
 const agenda = (list, inCase) => h`<ul class="ag">${list.map(e => h`<li class="${e.done ? 'done' : e.date < S.today ? 'late' : ''}"><div class="when"><b>${e.date === S.today ? 'اليوم' : fmt(D(e.date), M)}</b>${hijri(e.date)}${e.time && h`<br>${clock(e.time)}`}</div>
 <div><b>${e.title === e.kind ? e.kind : e.kind + ': ' + e.title}</b>${!inCase && h`<div><a href="#cases/${e.case_id}">${e.case_title}</a></div>`}<div class="sub">${[!inCase && e.client_name, e.place, !inCase && boss() && (e.assignee || 'غير مسندة')].filter(Boolean).join('، ')}</div></div>
@@ -112,7 +112,7 @@ async function caseView(id) {
 <div class="cols"><section><h2>سير القضية</h2><form data-do="update" class="f"><label>نوع التحديث<select name="kind">${opts(S.lists.kinds)}</select></label><label>ما الجديد في القضية؟<textarea name="body" rows="3" maxlength="5000" required></textarea></label><p class="err" role="alert" hidden></p><button class="btn">أضف التحديث</button></form>
 <ul class="line">${c.updates.map(u => h`<li class="${u.kind === 'النظام' ? 'sys' : ''}">${u.kind !== 'النظام' && h`<b>${u.kind}</b>`}<div class="pre">${u.body}</div><div class="sub">${u.who || 'النظام'}، ${stamp(u.created_at)}</div></li>`)}</ul></section>
 <div><section><div class="head"><h2>الجلسات والمواعيد</h2><button class="btn plain sm" data-act="newEvent">أضف موعداً</button></div>${c.events.length ? agenda(c.events, true) : h`<p class="empty">لا توجد جلسات أو مهل مسجلة.</p>`}</section>
-<section><div class="head"><h2>المستندات</h2><label class="btn plain sm up">ارفع مستنداً<input type="file" id="up" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt,.zip,.heic"></label></div>${c.files.length ? h`<ul class="files">${c.files.map(x => h`<li><div><a href="/api/files/${x.id}">${x.name}</a><div class="sub">${x.who}، ${stamp(x.created_at)}، ${num(Math.max(1, Math.round(x.size / 1024)))} ك.ب</div></div>${(boss() || x.user_id === S.user.id) && h`<button class="link red" data-act="delFile" data-id="${x.id}">حذف</button>`}</li>`)}</ul>` : h`<p class="empty">لا توجد مستندات. الحد الأعلى للملف 20 ميجابايت.</p>`}</section></div></div>`;
+<section><div class="head"><h2>المستندات</h2><label class="btn plain sm up">ارفع مستنداً<input type="file" id="up" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.txt,.zip,.heic"></label></div>${c.files.length ? h`<ul class="files">${c.files.map(x => h`<li><div><a href="/api/files/${x.id}">${x.name}</a><div class="sub">${x.who}، ${stamp(x.created_at)}، ${num(Math.max(1, Math.round(x.size / 1024)))} ك.ب</div></div>${(boss() || x.user_id === S.user.id) && h`<button class="link red" data-act="delFile" data-id="${x.id}">حذف</button>`}</li>`)}</ul>` : h`<p class="empty">لا توجد مستندات. الحد الأعلى للملف 10 ميجابايت.</p>`}</section></div></div>`;
 }
 function staffOpts(cur) {
   const l = data.users.filter(u => u.active).map(u => [u.id, u.name]);
@@ -164,7 +164,7 @@ const DO = {
   update: async d => { await api('POST', `/cases/${data.c.id}/updates`, d); toast('أُضيف التحديث'); return true; },
   event: async d => { await api('POST', `/cases/${data.c.id}/events`, d); toast('أُضيف الموعد'); return true; },
   request: async d => { if (String(d.assignee_id ?? '') === String(data.r.assignee_id ?? '')) delete d.assignee_id; await api('PATCH', '/requests/' + data.r.id, d); toast('حُفظ الطلب'); return true; },
-  newUser: async d => { await api('POST', '/users', d); toast('أُضيف الموظف. يدخل بإيميله ورمز يصله عليه'); return true; },
+  newUser: async d => { await api('POST', '/users', d); toast('أُضيف الموظف. يدخل بإيميله ورمز يصل إلى إيميلك'); return true; },
   editUser: async (d, f) => { await api('PATCH', '/users/' + data.u.id, { ...d, active: f.active.checked }); toast('حُفظت بيانات الموظف'); return true; },
   confirm: async () => { await data.confirm(); toast('تم الحذف'); return true; },
 };
@@ -187,7 +187,7 @@ document.addEventListener('change', async e => {
     else if (t.id === 'tall') document.querySelectorAll('[name=case]').forEach(c => c.checked = t.checked);
     else if (k) { await api('PATCH', '/cases/' + data.c.id, k === 'status' ? { status: t.value } : { assignee_id: t.value }); toast(k === 'status' ? 'تغيرت الحالة' : 'تغير المسؤول'); await render(); }
     else if (t.id === 'up' && t.files[0]) {
-      const f = t.files[0]; if (f.size > 20 * 1024 * 1024) throw new Error('حجم الملف أكبر من 20 ميجابايت.');
+      const f = t.files[0]; if (f.size > 10 * 1024 * 1024) throw new Error('حجم الملف أكبر من 10 ميجابايت.');
       toast('جارٍ رفع الملف…'); await api('POST', `/cases/${data.c.id}/files`, f, { 'Content-Type': 'application/octet-stream', 'X-File-Name': encodeURIComponent(f.name) }); toast('رُفع المستند'); await render();
     }
   } catch (x) { toast(x.message); if (k) render(); }
