@@ -13,16 +13,12 @@
 <div class="wrap text"><h1>الإدارة</h1>
 <p>هذه الصفحة لمنسوبي المكتب. اختر نوع الدخول.</p>
 <div class="two" style="margin-top:32px">
-<section class="panel"><h2>المدير</h2><p>كل الطلبات والقضايا والموظفين.</p><button class="btn" type="button" data-who="المدير">دخول المدير</button></section>
-<section class="panel"><h2>الموظفون</h2><p>القضايا والمهام المسندة إلى الموظف.</p><button class="btn" type="button" data-who="الموظفين">دخول الموظفين</button></section>
+<section class="panel"><h2>المدير</h2><p>كل الطلبات والقضايا والموظفين.</p><a class="btn" href="demo.html#manager">بوابة المدير</a></section>
+<section class="panel"><h2>الموظفون</h2><p>القضايا والمهام المسندة إلى الموظف.</p><a class="btn" href="demo.html#staff">بوابة الموظفين</a></section>
 </div>
-<p id="msg" class="note" role="status" style="margin-top:28px"></p></div></main>
+<p class="note" style="margin-top:28px">البوابتان نسخة تجريبية ببيانات وهمية. لا تدخل فيهما بيانات حقيقية.</p></div></main>
 <footer><div class="wrap"><img class="light" src="name.svg" alt="المحامي عبدالرحمن بن صالح المشهور" width="295" height="49" loading="lazy">
 <p>للمحاماة والاستشارات القانونية وأعمال التوثيق<br>ترخيص رقم ٤٨٣٥٦</p>
 <nav aria-label="روابط إضافية"><a href="privacy.html">إشعار الخصوصية</a></nav>
 <p style="width:100%"><a href="admin.html">الإدارة</a></p></div></footer>
-<script>
-for (const b of document.querySelectorAll("[data-who]")) b.addEventListener("click", () => {
-  document.getElementById("msg").textContent = "دخول " + b.dataset.who + " غير مفعّل حالياً. يبدأ بعد تجهيز البوابة.";
-});
-</script></body></html>
+</body></html>
