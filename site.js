@@ -1,11 +1,11 @@
 const digits = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9]/g, '');
 const wa = digits(OFFICE.whatsapp).replace(/^00/, '').replace(/^0?5(?=[0-9]{8}$)/, '9665');
-const links = { whatsapp: 'https://wa.me/' + wa, phone: 'tel:' + digits(OFFICE.phone), email: 'mailto:' + OFFICE.email, address: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(OFFICE.address) };
+const links = { whatsapp: 'https://wa.me/' + wa, phone: 'tel:' + digits(OFFICE.phone), email: 'mailto:' + OFFICE.email, address: OFFICE.map || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(OFFICE.address) };
 for (const el of document.querySelectorAll('[data-office]')) {
   const k = el.dataset.office, v = OFFICE[k].trim();
   if (!v) continue;
   let t = el;
-  if (links[k]) { t = document.createElement('a'); t.href = links[k]; if (k === 'address') { t.target = '_blank'; t.rel = 'noopener'; } else t.dir = 'ltr'; el.append(t); }
+  if (links[k]) { t = document.createElement('a'); t.href = links[k]; if (k === 'address') { t.target = '_blank'; t.rel = 'noopener'; } else t.dir = 'ltr'; el.append(t); const ic = el.parentElement.querySelector('.ic'), i = t.cloneNode(); i.tabIndex = -1; i.setAttribute('aria-hidden', 'true'); i.className = 'icl'; ic.replaceWith(i); i.append(ic); }
   t.textContent = v; el.parentElement.hidden = false;
   document.getElementById('soon').hidden = true;
 }
