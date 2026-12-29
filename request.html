@@ -16,26 +16,18 @@
 <form id="request" class="panel" novalidate>
 <fieldset><legend>الخدمة المطلوبة</legend><div class="opts"><label><input type="radio" name="service" value="consult" required><span>استشارة قانونية</span></label><label><input type="radio" name="service" value="session" required><span>طلب حجز جلسة قضائية ذاتية</span></label><label><input type="radio" name="service" value="litigation" required><span>توكيل في قضية</span></label><label><input type="radio" name="service" value="contracts" required><span>صياغة أو مراجعة عقد</span></label><label><input type="radio" name="service" value="companies" required><span>تأسيس شركات وخدمات أعمال</span></label><label><input type="radio" name="service" value="notary" required><span>أعمال التوثيق</span></label><label><input type="radio" name="service" value="deeds" required><span>تفريغ صكوك العقار</span></label></div></fieldset>
 <fieldset id="session" hidden disabled><legend>بيانات الجلسة</legend><p>نوفر لك غرفة خاصة في المكتب تحضر منها جلستك القضائية.</p>
-<div class="two" style="margin-block:14px"><label>تاريخ الجلسة<input name="date" type="date" required></label><label>وقت الجلسة<input name="time" type="time" required></label></div>
-<p><b>ملاحظة:</b> سعر الجلسة 100 ريال، تُدفع مقدماً.</p></fieldset>
+<div class="two" style="margin-top:14px"><label>تاريخ الجلسة<input name="date" type="date" required></label><label>وقت الجلسة<input name="time" type="time" required></label></div></fieldset>
 <div class="two"><label>الاسم الكامل<input name="name" autocomplete="name" maxlength="120" required></label>
 <label>رقم الجوال<input name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx" maxlength="20" required></label>
 <label>الإيميل <small>(اختياري)</small><input name="email" type="email" dir="ltr" autocomplete="email" maxlength="200"></label>
 <label>المدينة <small>(اختياري)</small><input name="city" autocomplete="address-level2" maxlength="80"></label></div>
 <label>موضوع الطلب<textarea name="body" rows="7" maxlength="2800" required placeholder="ما الموضوع؟ ومن الطرف الآخر؟ وهل توجد جلسة أو مهلة قريبة؟"></textarea></label>
+<p id="price" hidden><b>ملاحظة:</b> سعر الجلسة 100 ريال، تُدفع مقدماً.</p>
 <fieldset><legend>كيف تفضّل أن نتواصل معك؟</legend><div class="opts"><label><input type="radio" name="contact" value="اتصال" checked><span>اتصال</span></label><label><input type="radio" name="contact" value="واتساب"><span>واتساب</span></label><label><input type="radio" name="contact" value="إيميل"><span>إيميل</span></label></div></fieldset>
 <label class="check"><input type="checkbox" name="agree" required><span>اطلعت على <a href="privacy.html">إشعار الخصوصية</a> وأوافق على استخدام بياناتي لدراسة الطلب والتواصل معي.</span></label>
-<p class="err" role="alert" hidden></p><label class="hp" aria-hidden="true">اترك هذه الخانة فارغة<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn">أرسل الطلب</button></form></div>
-<section class="wrap page" id="feedback"><div class="side"><h2>الشكاوى والاقتراحات</h2><p>رأيك يهمنا. اكتب شكواك أو اقتراحك ويصل إلى المكتب مباشرة.</p></div>
-<form class="panel" novalidate>
-<fieldset><legend>نوع الرسالة</legend><div class="opts"><label><input type="radio" name="service" value="complaint" required><span>شكوى</span></label><label><input type="radio" name="service" value="suggestion" required><span>اقتراح</span></label></div></fieldset>
-<div class="two"><label>الاسم الكامل<input name="name" autocomplete="name" maxlength="120" required></label>
-<label>رقم الجوال<input name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx" maxlength="20" required></label></div>
-<label>نص الرسالة<textarea name="body" rows="5" maxlength="2800" required placeholder="اكتب شكواك أو اقتراحك هنا"></textarea></label>
-<label class="check"><input type="checkbox" name="agree" required><span>اطلعت على <a href="privacy.html">إشعار الخصوصية</a> وأوافق على استخدام بياناتي لدراسة الرسالة والتواصل معي.</span></label>
-<p class="err" role="alert" hidden></p><label class="hp" aria-hidden="true">اترك هذه الخانة فارغة<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn">أرسل الرسالة</button></form></section></main>
+<p class="err" role="alert" hidden></p><label class="hp" aria-hidden="true">اترك هذه الخانة فارغة<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn">أرسل الطلب</button></form></div></main>
 <footer><div class="wrap"><img class="light" src="name.svg" alt="المحامي عبدالرحمن بن صالح المشهور" width="295" height="49" loading="lazy">
 <p>للمحاماة والاستشارات القانونية وأعمال التوثيق<br>ترخيص رقم ٤٨٣٥٦</p>
-<nav aria-label="روابط إضافية"><a href="privacy.html">إشعار الخصوصية</a></nav>
+<nav aria-label="روابط إضافية"><a href="feedback.html">الشكاوى والاقتراحات</a><a href="privacy.html">إشعار الخصوصية</a></nav>
 </div></footer>
-<script src="server.js"></script><script src="office.js"></script><script src="site.js?v=2"></script></body></html>
+<script src="server.js"></script><script src="office.js"></script><script src="site.js?v=3"></script></body></html>
