@@ -29,8 +29,8 @@ const LTR = 'dir="ltr"';
 
 /* ---------- الدخول ---------- */
 function gate(form) { app.innerHTML = h`<div class="gate"><div class="art"><img src="shield.svg" alt=""><img class="light" src="name.svg" alt="المحامي عبدالرحمن بن صالح المشهور"><b>للمحاماة والاستشارات القانونية وأعمال التوثيق</b></div>${form}</div>`; }
-const loginView = () => gate(h`<form data-do="code"><h1>تسجيل الدخول</h1><p>للمدير والموظفين. اكتب إيميلك المسجل عند المكتب، ويصل رمز الدخول إلى إيميل المدير.</p>${inp('email', 'الإيميل', data.email, 'type="email" dir="ltr" autocomplete="email" required')}<p class="err" role="alert" hidden></p><button class="btn">أرسل الرمز</button><a href="/">العودة للموقع</a></form>`);
-const codeView = () => { gate(h`<form data-do="login"><h1>أدخل رمز الدخول</h1><p>إذا كان <bdi dir="ltr">${data.email}</bdi> مسجلاً، فسيصل إلى إيميل المدير رمز من 6 أرقام. اطلب الرمز من المدير واكتبه هنا خلال 10 دقائق.</p>${inp('code', 'الرمز', '', 'class="otp" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required')}<p class="err" role="alert" hidden></p><button class="btn">تسجيل الدخول</button><p>ما وصل الرمز؟ يتأكد المدير من البريد غير المرغوب، أو <button type="button" class="link" data-act="restart">اطلب رمزاً جديداً</button></p></form>`); $('[name=code]').focus(); };
+const loginView = () => gate(h`<form data-do="code"><h1>تسجيل الدخول</h1><p>للمدير والموظفين. اكتب إيميلك المسجل عند المكتب، ويصلك رمز الدخول. في أول دخول للموظف يصل الرمز إلى إيميل المدير.</p>${inp('email', 'الإيميل', data.email, 'type="email" dir="ltr" autocomplete="email" required')}<p class="err" role="alert" hidden></p><button class="btn">أرسل الرمز</button><a href="/">العودة للموقع</a></form>`);
+const codeView = () => { gate(h`<form data-do="login"><h1>أدخل رمز الدخول</h1><p>إذا كان <bdi dir="ltr">${data.email}</bdi> مسجلاً، فسيصل إليه رمز من 6 أرقام، صالح 10 دقائق. إذا كان هذا أول دخول لك، فالرمز يصل إلى إيميل المدير، فاطلبه منه.</p>${inp('code', 'الرمز', '', 'class="otp" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required')}<p class="err" role="alert" hidden></p><button class="btn">تسجيل الدخول</button><p>ما وصل الرمز؟ راجع البريد غير المرغوب، أو <button type="button" class="link" data-act="restart">اطلب رمزاً جديداً</button></p></form>`); $('[name=code]').focus(); };
 
 /* ---------- الصفحات ---------- */
 const TABS = () => [['home', 'الرئيسية'], ['cases', 'القضايا'], ['shared', 'القضايا المشتركة'], ['calendar', 'الجلسات والمواعيد'], ['requests', 'طلبات الزوار'], ...(boss() ? [['transfer', 'نقل القضايا'], ['users', 'الموظفون'], ['log', 'سجل النشاط']] : [])];
@@ -42,7 +42,7 @@ const agenda = (list, inCase) => h`<ul class="ag">${list.map(e => h`<li class="$
 const VIEWS = {
   async home() {
     const o = await api('GET', '/overview');
-    return h`${head('أهلاً ' + S.user.name, h`<button class="btn" data-act="newCase">أضف قضية</button>`, fmt(new Date(), { weekday: 'long', ...M, year: 'numeric' }) + '، ' + fmt(new Date(), { ...M, year: 'numeric' }, 'islamic-umalqura'))}
+    return h`${head('أهلاً ' + S.user.name, boss() && h`<button class="btn" data-act="newCase">أضف قضية</button>`, fmt(new Date(), { weekday: 'long', ...M, year: 'numeric' }) + '، ' + fmt(new Date(), { ...M, year: 'numeric' }, 'islamic-umalqura'))}
 <div class="sum"><a href="#cases"><b>${num(o.open)}</b>قضايا مفتوحة</a><a href="#calendar"><b>${num(o.next.length)}</b>مواعيد خلال أسبوعين</a><a href="#calendar" class="${o.late.length ? 'hot' : ''}"><b>${num(o.late.length)}</b>مواعيد فائتة لم تُغلق</a><a href="#requests"><b>${num(o.newRequests)}</b>طلبات جديدة</a>${boss() && h`<a href="#cases" class="${o.unassigned ? 'hot' : ''}"><b>${num(o.unassigned)}</b>قضايا غير مسندة</a>`}</div>
 <div class="cols"><div>${o.late.length > 0 && h`<section><h2>فائتة</h2>${agenda(o.late)}</section>`}<section><h2>القادم خلال أسبوعين</h2>${o.next.length ? agenda(o.next) : h`<p class="empty">لا توجد مواعيد قريبة. تُضاف الجلسات والمهل من صفحة القضية.</p>`}</section></div>
 <section><h2>آخر التحديثات</h2>${o.recent.length ? h`<ul class="line">${o.recent.map(u => h`<li class="${u.kind === 'النظام' ? 'sys' : ''}"><a href="#cases/${u.case_id}">${u.title}</a><div class="pre">${u.body.length > 140 ? u.body.slice(0, 140) + '…' : u.body}</div><div class="sub">${u.who || 'النظام'}، ${stamp(u.created_at)}</div></li>`)}</ul>` : h`<p class="empty">تظهر هنا تحديثات القضايا.</p>`}</section></div>`;
@@ -51,7 +51,7 @@ const VIEWS = {
     if (id) return caseView(id);
     data.cases = await api('GET', '/cases');
     const names = [...new Map(data.cases.filter(c => c.assignee_id).map(c => [c.assignee_id, c.assignee]))];
-    return h`${head('القضايا', h`<button class="btn" data-act="newCase">أضف قضية</button>`, !boss() && 'تظهر لك القضايا المسندة إليك فقط.')}
+    return h`${head('القضايا', boss() && h`<button class="btn" data-act="newCase">أضف قضية</button>`, !boss() && 'تظهر لك القضايا المسندة إليك فقط.')}
 <div class="tools"><input id="q" type="search" placeholder="ابحث باسم العميل أو العنوان أو رقم القضية" aria-label="بحث"><select id="fs" aria-label="الحالة">${opts([['open', 'المفتوحة'], ['', 'كل الحالات'], ...S.lists.statuses], 'open')}</select>${boss() && h`<select id="fa" aria-label="الموظف">${opts([['0', 'غير مسندة'], ...names], '', 'كل الموظفين')}</select>`}</div><div id="rows">${caseRows({ st: 'open' })}</div>`;
   },
   async shared() {
@@ -95,7 +95,7 @@ ${data.requests.length ? h`<div class="tbl"><table><thead><tr><th>الطلب</th
 function caseRows({ q = '', st = '', as = '' }) {
   const n = q.trim().toLowerCase();
   const l = data.cases.filter(c => (st === 'open' ? c.status !== 'مغلقة' : !st || c.status === st) && (!as || String(c.assignee_id || 0) === as) && (!n || [c.ref, c.title, c.client_name, c.client_phone, c.court_no, c.opponent].join(' ').toLowerCase().includes(n)));
-  if (!l.length) return h`<p class="empty">${data.cases.length ? 'لا توجد قضايا تطابق البحث.' : 'لا توجد قضايا بعد. ابدأ بإضافة أول قضية.'}</p>`;
+  if (!l.length) return h`<p class="empty">${data.cases.length ? 'لا توجد قضايا تطابق البحث.' : boss() ? 'لا توجد قضايا بعد. ابدأ بإضافة أول قضية.' : 'لا توجد قضايا مسندة إليك.'}</p>`;
   return h`<div class="tbl"><table><thead><tr><th>القضية</th><th>العميل</th><th>المحكمة</th><th>الحالة</th><th>الجلسة القادمة</th>${boss() && h`<th>المسؤول</th><th></th>`}</tr></thead><tbody>${l.map(c => h`<tr><td><a href="#cases/${c.id}">${c.title}</a><div class="sub">${c.ref}، ${c.type}</div>${c.shared?.length > 0 && h`<div class="sub">مشتركة: ${[c.assignee, ...c.shared_names].filter(Boolean).join('، ')}</div>`}</td><td data-l="العميل">${c.client_name}</td><td>${c.court}${c.court_no && h`<div class="sub">رقم ${c.court_no}</div>`}</td><td>${chip(c.status)}</td><td data-l="الجلسة القادمة">${day(c.next_date) || h`<span class="sub">لا يوجد</span>`}</td>${boss() && h`<td data-l="المسؤول">${c.assignee || h`<span class="st new">غير مسندة</span>`}</td><td><button class="btn red sm" data-act="delCase" data-id="${c.id}" data-title="${c.title}">حذف</button></td>`}</tr>`)}</tbody></table></div>`;
 }
 
@@ -140,7 +140,7 @@ const ACTS = {
   newCase: async () => { if (boss()) data.users = await api('GET', '/users'); caseForm({}, 'newCase'); },
   editCase: () => caseForm(data.c, 'editCase'),
   shareCase: () => open(h`<h2>مشاركة القضية</h2><p>المسؤول: ${data.c.assignee || 'غير مسندة'}. اختر من يعمل معه على القضية. المشارك يرى القضية كاملة ويضيف عليها.</p><form class="f" data-do="share"><div>${shareList(data.c)}</div>${end('احفظ المشاركة')}</form>`),
-  newEvent: () => open(h`<h2>إضافة موعد</h2><form class="f" data-do="event"><div class="two"><label>النوع<select name="kind">${opts(S.lists.events)}</select></label>${inp('title', 'الوصف', '', 'placeholder="مثال: تقديم لائحة الاعتراض"')}${inp('date', 'التاريخ (ميلادي)', '', 'type="date" required')}${inp('time', 'الوقت', '', 'type="time"')}</div>${inp('place', 'المكان أو رابط الجلسة', '')}${end('أضف الموعد')}</form>`),
+  newEvent: () => open(h`<h2>إضافة موعد</h2><form class="f" data-do="event"><div class="two"><label>النوع<select name="kind">${opts(S.lists.events)}</select></label>${inp('title', 'الوصف', '', 'placeholder="مثال: تقديم لائحة الاعتراض"')}${inp('date', 'التاريخ (ميلادي)', '', 'type="date" required')}${inp('time', 'الوقت', '', 'type="time"')}</div>${inp('place', 'المكان أو رابط الجلسة', '')}<p class="sub">وقت الجلسة مطلوب، ويصل تذكير إلى إيميل المدير قبلها بساعة.</p>${end('أضف الموعد')}</form>`),
   done: async b => { await api('PATCH', '/events/' + b.id, { done: !!b.v }); toast(b.v ? 'أُغلق الموعد' : 'أُعيد فتح الموعد'); render(); },
   delCase: b => confirmBox('حذف القضية؟', `تُحذف «${b.title}» نهائياً بتحديثاتها ومواعيدها ومستنداتها، ولا يمكن استرجاعها. إذا انتهت القضية فقط، غيّر حالتها إلى «مغلقة».`, 'احذف القضية نهائياً', async () => { await api('DELETE', '/cases/' + b.id); if (location.hash !== '#cases') location.hash = '#cases'; }),
   delEvent: b => confirmBox('حذف الموعد؟', 'لا يمكن استرجاعه بعد الحذف.', 'احذف الموعد', () => api('DELETE', '/events/' + b.id)),
@@ -149,7 +149,7 @@ const ACTS = {
   openReq: async b => {
     const r = data.r = data.requests.find(x => x.id === +b.id); if (boss()) data.users = await api('GET', '/users');
     open(h`<h2>${r.service}</h2><dl class="facts"><div><dt>الاسم</dt><dd>${r.name}</dd></div><div><dt>الجوال</dt><dd><a href="tel:${r.phone}"><bdi dir="ltr">${r.phone}</bdi></a></dd></div>${r.email && h`<div><dt>الإيميل</dt><dd><a href="mailto:${r.email}"><bdi dir="ltr">${r.email}</bdi></a></dd></div>`}${r.city && h`<div><dt>المدينة</dt><dd>${r.city}</dd></div>`}<div><dt>يفضّل التواصل بـ</dt><dd>${r.contact}</dd></div><div><dt>رقم الطلب</dt><dd><bdi dir="ltr">${r.ref}</bdi></dd></div><div class="wide"><dt>الموضوع</dt><dd class="pre">${r.body}</dd></div></dl>
-<form class="f" data-do="request"><div class="two"><label>الحالة <small>(يراها الزائر)</small><select name="status">${opts(S.lists.requests, r.status)}</select></label>${boss() && h`<label>الموظف المسؤول<select name="assignee_id">${opts(staffOpts(r), r.assignee_id, 'غير مسند')}</select></label>`}</div><label>ملاحظة داخلية <small>(لا يراها الزائر)</small><textarea name="note" rows="3" maxlength="3000">${r.note}</textarea></label>${end('احفظ')}<div class="acts">${r.case_id ? h`<span class="sub">حُوّل إلى القضية ${r.case_ref}</span>` : h`<button type="button" class="link" data-act="toCase">حوّل الطلب إلى قضية</button>`}${boss() && h`<button type="button" class="link red" data-act="delReq" data-id="${r.id}">احذف الطلب</button>`}</div></form>`);
+<form class="f" data-do="request"><div class="two"><label>الحالة <small>(يراها الزائر)</small><select name="status">${opts(S.lists.requests, r.status)}</select></label>${boss() && h`<label>الموظف المسؤول<select name="assignee_id">${opts(staffOpts(r), r.assignee_id, 'غير مسند')}</select></label>`}</div><label>ملاحظة داخلية <small>(لا يراها الزائر)</small><textarea name="note" rows="3" maxlength="3000">${r.note}</textarea></label>${end('احفظ')}<div class="acts">${r.case_id ? h`<span class="sub">حُوّل إلى القضية ${r.case_ref}</span>` : boss() && h`<button type="button" class="link" data-act="toCase">حوّل الطلب إلى قضية</button>`}${boss() && h`<button type="button" class="link red" data-act="delReq" data-id="${r.id}">احذف الطلب</button>`}</div></form>`);
   },
   toCase: () => { const r = data.r; caseForm({ title: r.service, client_name: r.name, client_phone: r.phone, summary: r.body, assignee_id: r.assignee_id }, 'newCase', h`<input type="hidden" name="request_id" value="${r.id}">`); },
   newUser: () => open(h`<h2>إضافة موظف</h2><form class="f" data-do="newUser">${inp('name', 'الاسم', '', 'required')}${inp('title', 'المسمى الوظيفي', '', 'placeholder="محامٍ، مستشار، سكرتير…"')}${inp('email', 'الإيميل (للدخول)', '', 'type="email" required ' + LTR)}${end('أضف الموظف')}</form>`),
@@ -171,7 +171,7 @@ const DO = {
   update: async d => { await api('POST', `/cases/${data.c.id}/updates`, d); toast('أُضيف التحديث'); return true; },
   event: async d => { await api('POST', `/cases/${data.c.id}/events`, d); toast('أُضيف الموعد'); return true; },
   request: async d => { if (String(d.assignee_id ?? '') === String(data.r.assignee_id ?? '')) delete d.assignee_id; await api('PATCH', '/requests/' + data.r.id, d); toast('حُفظ الطلب'); return true; },
-  newUser: async d => { await api('POST', '/users', d); toast('أُضيف الموظف. يدخل بإيميله ورمز يصل إلى إيميلك'); return true; },
+  newUser: async d => { await api('POST', '/users', d); toast('أُضيف الموظف. رمز أول دخول له يصل إلى إيميلك، وبعدها إلى إيميله'); return true; },
   editUser: async (d, f) => { await api('PATCH', '/users/' + data.u.id, { ...d, active: f.active.checked }); toast('حُفظت بيانات الموظف'); return true; },
   confirm: async () => { await data.confirm(); toast('تم الحذف'); return true; },
 };
