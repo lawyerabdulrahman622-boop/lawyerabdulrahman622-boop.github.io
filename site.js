@@ -16,7 +16,7 @@ for (const form of document.querySelectorAll('#request, #feedback form')) {
   for (const r of form.elements.service) if (r.value === s) r.checked = true;
   if (!fb && form.elements.date) {
     const box = document.getElementById('session'), body = form.elements.body, hint = body.placeholder;
-    const sync = () => { const on = form.elements.service.value === 'session'; box.hidden = box.disabled = !on; body.required = !on; body.placeholder = on ? 'المحكمة أو أي ملاحظات تخص الجلسة (اختياري)' : hint; };
+    const sync = () => { const on = form.elements.service.value === 'session'; box.hidden = box.disabled = !on; const p = document.getElementById('price'); if (p) p.hidden = !on; body.required = !on; body.placeholder = on ? 'المحكمة أو أي ملاحظات تخص الجلسة (اختياري)' : hint; };
     form.elements.date.min = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Riyadh' });
     form.addEventListener('change', sync); sync();
   }
